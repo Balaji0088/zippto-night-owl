@@ -24,8 +24,26 @@ import plotly.graph_objects as go
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+SRC_DIR = ROOT / "src"
+AI_FILE = SRC_DIR / "ai_copilot.py"
+
+# Debug information in Streamlit Cloud logs
+print("========== ZIPPT0 DEBUG ==========")
+print("App location:", Path(__file__).resolve())
+print("Project root:", ROOT)
+print("Project root exists:", ROOT.is_dir())
+print("src folder exists:", SRC_DIR.is_dir())
+print("ai_copilot.py exists:", AI_FILE.is_file())
+print("Project files:", [p.name for p in ROOT.iterdir()])
+print("==================================")
+
+# Add project root to Python import path
+sys.path.insert(0, str(ROOT))
+
+if not AI_FILE.is_file():
+    raise FileNotFoundError(
+        f"Cannot find ai_copilot.py at: {AI_FILE}"
+    )
 
 from src.ai_copilot import (
     SAMPLE_PROMPTS,

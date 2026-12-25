@@ -1,0 +1,19 @@
+# Python & cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large local raw & full DB files (pipeline auto-downloads or rebuilds from CloudFront)
+data/raw/
+data/mart/zippto.duckdb
+data/mart/orders_all_16w.parquet
+
+# Secrets
+.env
+*.key
+
+# OS junk
+.DS_Store
+Thumbs.db
